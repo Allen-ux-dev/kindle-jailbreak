@@ -144,6 +144,7 @@ code { font-family: "Courier New", monospace; font-size: 0.9em; color: #111; bac
   <div class="section" id="faq">
     <h2><span class="section-no">03</span>常见问题</h2>
       <dl class="faq faq-item"><dt>更新您的 Kindle 是灰色</dt><dd>根目录没有有效的 Update_*.bin，或文件名被系统忽略；确认是 Amazon 签名的官方包</dd></dl>
+      <dl class="faq faq-item"><dt>打不开网页</dt><dd>把 zip 里的 <code>kindlebreak.html</code> 和 <code>kindlebreak.jxr</code> 放根目录，浏览器打开 <code>file:///mnt/us/kindlebreak.html</code>，效果相同。</dd></dl>
       <dl class="faq faq-item"><dt>闪屏后回桌面，没重启</dt><dd>漏洞载荷没执行到 jb.sh。重启设备后重新打开页面再试；已装终端的设备可运行 <code>sh /mnt/us/jb.sh</code>。</dd></dl>
       <dl class="faq faq-item"><dt>KUAL 打不开</dt><dd>缺 hotfix 或 appreg 未刷新，先运行 Run Hotfix 再重启</dd></dl>
       <dl class="faq faq-item"><dt>KTerm 闪退</dt><dd>装错架构（armhf），PW3 需要 armel 版，链接器为 /lib/ld-linux.so.3</dd></dl>
