@@ -81,7 +81,7 @@ button:disabled{background:#555;color:#fff;border-color:#555;cursor:default}
 <table class="track" aria-hidden="true"><tbody><tr><td class="done"></td><td id="segment2"></td><td id="segment3"></td></tr></tbody></table>
 <div class="stage-line">手动确认 <strong>OK</strong></div><div class="stage-line">文件加载 <strong id="load-state">WAIT</strong></div><div class="stage-line">系统状态 <strong id="verify-state">UNKNOWN</strong></div>
 <div id="result-actions" style="display:none;margin-top:24px"><button id="verified" type="button">我已确认越狱完成</button><button class="secondary" id="notverified" type="button">结果未知，返回首页</button><p class="hint">仅在你已独立确认设备状态后选择完成。</p></div>
-<p id="work-hint" class="muted" style="margin-top:20px">浏览器崩溃时本页会停止更新。重启后重新打开本页即可确认。</p>
+<p id="work-hint" class="muted" style="margin-top:20px">浏览器崩溃时本页会停止更新。没自动重启的话，在终端运行 <code>sh /mnt/us/jb.sh</code>。</p>
 </div>
 <div class="view" id="error" aria-hidden="true" role="alert">
 <p class="meta" id="err-meta">04 / INTERRUPTED</p><div class="face" aria-hidden="true">:(</div><h1>未知错误。</h1><span class="error-id" id="err-code">KB-000</span><p class="muted" id="err-desc">无法确认操作结果。</p>
