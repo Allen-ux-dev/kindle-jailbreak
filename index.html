@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindle PW3 越狱</title>
+<style>
+/* Kindle-first: CSS 2.1 layout, with optional media-query refinements. */
+html { background: #fff; color: #111; }
+body { margin: 0; padding: 0; font-family: Arial, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 16px; line-height: 1.65; -webkit-text-size-adjust: 100%; }
+a { color: #111; text-decoration: underline; }
+a:focus { outline: 2px solid #111; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 22px 36px; }
+.masthead { border-bottom: 1px solid #111; padding: 15px 0 12px; font-size: 12px; line-height: 1.5; overflow: hidden; }
+.masthead .edition { float: right; }
+.masthead .brand { font-weight: bold; letter-spacing: 1px; }
+.hero { padding: 34px 0 25px; border-bottom: 3px solid #111; }
+.kicker { margin: 0 0 7px; font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+h1 { margin: 0 0 10px; font-size: 40px; line-height: 1.2; font-weight: bold; letter-spacing: -1px; }
+.sub { margin: 0; font-size: 15px; color: #333; }
+.nav { padding: 11px 0 5px; border-bottom: 1px solid #111; font-size: 14px; line-height: 1.4; }
+.nav a { display: inline-block; padding: 7px 9px 7px 0; margin: 0 12px 6px 0; font-weight: bold; }
+.section { margin: 32px 0 0; }
+h2 { margin: 0 0 12px; padding: 0 0 9px; border-bottom: 2px solid #111; font-size: 21px; line-height: 1.4; }
+.section-no { display: inline-block; margin-right: 12px; font-family: monospace; font-size: 13px; font-weight: normal; vertical-align: 2px; }
+.facts { margin: 0; padding: 0; }
+.fact { position: relative; padding: 12px 0; border-bottom: 1px solid #aaa; }
+.fact dt { float: left; width: 78px; margin: 0; font-weight: bold; font-size: 14px; line-height: 1.8; }
+.fact dd { margin: 0 0 0 92px; min-height: 24px; word-wrap: break-word; }
+.note { margin: 16px 0 0; padding: 12px 14px; border: 1px solid #111; border-left: 4px solid #111; font-size: 15px; }
+.note strong { display: block; margin-bottom: 3px; font-size: 12px; letter-spacing: 1px; }
+.steps { margin: 0; padding: 0; list-style: none; }
+.step { position: relative; margin: 0; padding: 18px 0 18px 53px; border-bottom: 1px solid #aaa; }
+.step .n { position: absolute; top: 19px; left: 0; width: 35px; height: 35px; line-height: 35px; border: 1px solid #111; text-align: center; font: bold 14px/35px monospace; }
+.step h3 { margin: 0 0 5px; font-size: 19px; line-height: 1.4; }
+.step p { margin: 0; color: #222; word-wrap: break-word; }
+.tag { display: inline-block; margin-top: 9px; padding: 2px 7px; border: 1px solid #111; font-size: 12px; line-height: 1.5; font-family: monospace; }
+code { font-family: "Courier New", monospace; font-size: 0.9em; color: #111; background: #eee; padding: 1px 3px; white-space: normal; word-wrap: break-word; word-break: break-all; }
+.faq { margin: 0; }
+.faq-item { border-bottom: 1px solid #aaa; padding: 14px 0; }
+.faq dt { font-weight: bold; font-size: 16px; margin: 0 0 4px; }
+.faq dd { margin: 0; color: #222; word-wrap: break-word; }
+.recovery { margin: 0; padding: 2px 0 0; word-wrap: break-word; }
+.footer { margin-top: 40px; padding-top: 14px; border-top: 2px solid #111; font-size: 13px; line-height: 1.6; }
+.footer p { margin: 0 0 10px; }
+.top-link { display: inline-block; padding: 8px 0; font-weight: bold; }
+@media screen and (max-width: 480px) {
+  .wrap { padding-left: 15px; padding-right: 15px; }
+  .hero { padding-top: 25px; padding-bottom: 20px; }
+  h1 { font-size: 32px; }
+  .section { margin-top: 27px; }
+  .step { padding-left: 46px; }
+  .step .n { width: 30px; height: 30px; line-height: 30px; }
+  .fact dt { width: 62px; }
+  .fact dd { margin-left: 73px; }
+  .nav a { margin-right: 6px; }
+}
+@media screen and (max-width: 300px) {
+  .masthead .edition { float: none; display: block; }
+  .fact dt { float: none; width: auto; }
+  .fact dd { margin-left: 0; }
+  h1 { font-size: 27px; }
+}
+@media print {
+  .wrap { max-width: none; padding: 0; }
+  .nav, .top-link { display: none; }
+  .step, .faq-item, .fact, .note { page-break-inside: avoid; }
+  h2 { page-break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <div class="masthead"><span class="edition">PW3 / 5.10.3</span><span class="brand">KINDLE / GUIDE</span></div>
+  <div class="hero">
+    <p class="kicker">Kindle Paperwhite 3</p>
+    <h1>越狱与扩展</h1>
+    <p class="sub">5.8.9.2 → 5.10.3 · KindleBreak · KUAL · KTerm · SSH</p>
+  </div>
+  <p style="margin:18px 0 0"><a href="jail.html" style="display:inline-block;padding:11px 18px;border:2px solid #111;background:#111;color:#fff;text-decoration:none;font-weight:bold">开始越狱 &rarr;</a></p>
+  <div class="nav">
+    <a href="#scope">适用范围</a>
+    <a href="#steps">步骤</a>
+    <a href="#faq">常见问题</a>
+    <a href="#recovery">恢复</a>
+  </div>
+  <div class="section" id="scope">
+    <h2><span class="section-no">01</span>适用范围</h2>
+      <dl class="facts fact"><dt>设备</dt><dd>Kindle Paperwhite 3（2015，型号 201 / 序列号 G090G1…）</dd></dl>
+      <dl class="facts fact"><dt>出发点</dt><dd>任意 5.x 固件，低于 5.10.3 建议先升到 5.10.3</dd></dl>
+      <dl class="facts fact"><dt>需要</dt><dd>电脑一台、USB 线、约 30 分钟</dd></dl>
+    <div class="note"><strong>注意</strong>仅覆盖 5.10.3。5.8.x 需要特制固件路线。</div>
+  </div>
+  <div class="section" id="steps">
+    <h2><span class="section-no">02</span>步骤</h2>
+<ol class="steps">
+<li class="step">
+<div class="n">01</div>
+<div>
+<h3>升级到 5.10.3</h3>
+<p>官方包拷到根目录，设置 → ☰ → 更新您的 Kindle。约 10 分钟，自动重启。</p>
+</div>
+</li>
+<li class="step">
+<div class="n">02</div>
+<div>
+<h3>投放越狱文件</h3>
+<p><code>jb-kindlebreak.zip</code> 解压到根目录，替换同目录下的 <code>file__0.localstorage</code>。</p>
+</div>
+</li>
+<li class="step">
+<div class="n">03</div>
+<div>
+<h3>打开实验性浏览器</h3>
+<p>飞行模式下打开浏览器，自动加载越狱页。页面卡住、崩溃、重启即成功。</p>
+</div>
+</li>
+<li class="step">
+<div class="n">04</div>
+<div>
+<h3>安装 hotfix</h3>
+<p><code>Update_hotfix_universal.bin</code> 放根目录，更新您的 Kindle，再打开书库里的 Run Hotfix。</p>
+</div>
+</li>
+<li class="step">
+<div class="n">05</div>
+<div>
+<h3>安装 KUAL</h3>
+<p><code>KUAL.sh</code>、<code>KUAL.jar</code> 放 documents，MRPI 放 extensions。重启后书库出现 KUAL。</p>
+</div>
+</li>
+<li class="step">
+<div class="n">06</div>
+<div>
+<h3>终端与 SSH（可选）</h3>
+<p>KTerm 2.6 armel 放 extensions/kterm。USBNetwork 0.22.N 提供 sshd：端口 22，root 空密码。</p>
+<span class="tag">armel / softfloat</span>
+</div>
+</li>
+</ol>
+  </div>
+  <div class="section" id="faq">
+    <h2><span class="section-no">03</span>常见问题</h2>
+      <dl class="faq faq-item"><dt>更新您的 Kindle 是灰色</dt><dd>根目录没有有效的 Update_*.bin，或文件名被系统忽略；确认是 Amazon 签名的官方包</dd></dl>
+      <dl class="faq faq-item"><dt>KUAL 打不开</dt><dd>缺 hotfix 或 appreg 未刷新，先运行 Run Hotfix 再重启</dd></dl>
+      <dl class="faq faq-item"><dt>KTerm 闪退</dt><dd>装错架构（armhf），PW3 需要 armel 版，链接器为 /lib/ld-linux.so.3</dd></dl>
+      <dl class="faq faq-item"><dt>SSH 连不上</dt><dd>iptables 默认 DROP，需放行 22：<code>iptables -I INPUT 1 -p tcp --dport 22 -j ACCEPT</code></dd></dl>
+      <dl class="faq faq-item"><dt>浏览器崩溃</dt><dd>老 WebKit 对现代站点兼容差</dd></dl>
+  </div>
+  <div class="section" id="recovery">
+    <h2><span class="section-no">04</span>恢复</h2>
+    <p class="recovery">根目录放空文件 <code>ENABLE_DIAGS</code> 可进入诊断模式，删除后重启回到正常系统。越狱本身不修改 bootloader，风险低。</p>
+  </div>
+  <div class="footer">
+    <p>实测设备：Kindle Paperwhite 3 / 5.10.3 (338320 041)。</p>
+    <a class="top-link" href="#top">返回顶部 &uarr;</a>
+  </div>
+</div>
+</body>
+</html>

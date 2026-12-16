@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KindleBreak</title>
+<style type="text/css">
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0;background:#fff;color:#111}
+body{font:16px/1.55 Arial,"Noto Sans SC",sans-serif}
+.wrap{max-width:540px;margin:0 auto;padding:24px 22px 30px}
+.mast{border-bottom:2px solid #111;padding:0 0 12px;overflow:hidden}
+.wordmark{float:left;font:bold 14px/1.6 Arial,sans-serif;letter-spacing:1px}
+.edition{float:right;font:12px/1.8 monospace;color:#555}
+.clear{clear:both}
+.view{display:none;padding:30px 0 12px}
+#home{display:block}
+.meta{font:12px/1.5 monospace;letter-spacing:1px;color:#555;margin:0 0 14px}
+h1{font-size:40px;line-height:1.12;letter-spacing:-1px;margin:0 0 15px}
+h2{font-size:18px;line-height:1.4;margin:0 0 8px}
+p{margin:0 0 14px}
+.muted{color:#555;font-size:14px}
+.hero{margin:10px 0 25px}
+.hero .pixel{margin:0 0 16px}
+.pixel{border-collapse:collapse;table-layout:fixed;margin:0 auto}
+.pixel td{width:9px;height:9px;padding:0;border:0;background:transparent}
+.pixel td.ink{background:#111}
+.rule{border-top:1px solid #999;padding-top:14px;margin:22px 0 0}
+.spec{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 22px}
+.spec th,.spec td{padding:9px 0;border-bottom:1px solid #ccc;text-align:left;vertical-align:top}
+.spec th{width:35%;color:#555;font-weight:normal}
+.spec td{font-weight:bold;word-wrap:break-word}
+button{display:block;width:100%;margin:0 0 9px;padding:13px 10px;border:2px solid #111;border-radius:0;-webkit-appearance:none;background:#111;color:#fff;font:bold 16px/1.35 Arial,sans-serif;cursor:pointer}
+button.secondary{background:#fff;color:#111;border-width:1px;padding:14px 10px}
+button:focus{outline:1px dotted #111}
+button:disabled{background:#555;color:#fff;border-color:#555;cursor:default}
+.hint{font-size:12px;color:#555;text-align:center;margin:9px 0}
+.panel{border:2px solid #111;padding:18px;margin:0 0 18px}
+.warning{border-left:3px solid #111;padding-left:11px;font-size:14px}
+.track{width:100%;border-collapse:collapse;table-layout:fixed;margin:18px 0 22px}
+.track td{border:1px solid #111;height:7px;font-size:0;line-height:0;background:#fff}
+.track td.done{background:#111}
+.stage-line{padding:12px 0;border-bottom:1px solid #ccc;font-size:14px}
+.stage-line strong{float:right;font-size:12px;font-family:monospace}
+.footer{border-top:1px solid #999;padding:12px 0 0;margin-top:18px;font:11px/1.6 monospace;color:#555;overflow:hidden}
+.footer .edition{font-size:11px}
+.face{font:normal 92px/.95 Arial,sans-serif;letter-spacing:-7px;margin:0 0 18px}
+.error-id{font:13px/1.5 monospace;display:inline-block;border:1px solid #111;padding:3px 8px;margin:0 0 15px}
+.log{display:block;width:100%;height:140px;resize:vertical;border:1px solid #999;border-radius:0;background:#f3f3f3;color:#111;padding:9px;font:12px/1.5 monospace;white-space:pre-wrap;word-wrap:break-word;margin:0 0 10px}
+.log-note{font-size:12px;color:#555;word-wrap:break-word}
+#payload{height:0;overflow:hidden}
+#payload img{width:1px;height:1px}
+#finish{display:none;width:100%;height:100%;table-layout:fixed;text-align:center}
+.finish-cell{display:table-cell;vertical-align:middle;padding:20px 22px}
+.finish-inner{max-width:360px;margin:0 auto}
+.finish-inner .pixel td{width:15px;height:15px}
+.finish-inner h1{font-size:32px;margin:25px 0 10px}
+.finish-inner .meta{margin:0 0 28px}
+.finish-inner button{max-width:260px;margin:20px auto 0}
+@media screen and (max-width:360px){.wrap{padding:16px 14px 22px}.view{padding-top:23px}h1{font-size:33px}.panel{padding:12px}.face{font-size:73px}.finish-inner .pixel td{width:12px;height:12px}}
+@media screen and (min-width:700px){.wrap{padding-top:44px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="shell">
+<div class="mast"><span class="wordmark">KindleBreak<span style="color:#666">.</span></span><span class="edition">PW / 03</span><div class="clear"></div></div>
+<div class="view" id="home">
+<p class="meta">01 / READY</p>
+<div class="hero"><table class="pixel" cellspacing="0" cellpadding="0" aria-hidden="true"><tbody><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td></td><td></td><td class="ink"></td><td class="ink"></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td></td><td class="ink"></td><td class="ink"></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td class="ink"></td><td class="ink"></td><td></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td class="ink"></td><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td class="ink"></td><td class="ink"></td><td></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td></td><td class="ink"></td><td class="ink"></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td></td><td></td><td class="ink"></td><td class="ink"></td></tr></tbody></table><h1>越狱。</h1><p class="muted">从这里开始。操作仅在手动确认后启动。</p></div>
+<table class="spec"><tbody><tr><th>设备</th><td>Kindle Paperwhite 3</td></tr><tr><th>运行环境</th><td>Experimental Browser</td></tr><tr><th>启动方式</th><td>Manual</td></tr></tbody></table>
+<button id="start" type="button">开始越狱 &#8594;</button><p class="hint">需要二次确认</p>
+<noscript><p class="warning">此页面需要 JavaScript。未启动任何操作。</p></noscript>
+</div>
+<div class="view" id="confirm" aria-hidden="true">
+<p class="meta">02 / CONFIRM</p><h1>准备好了？</h1><p class="muted">请确认设备、固件适用，并备份重要文件。</p>
+<div class="panel"><h2>开始前</h2><p class="warning">操作可能导致浏览器崩溃、设备重启或系统异常。仅在自己的设备上操作。</p><p class="muted">浏览器无法直接验证系统越狱状态。</p></div>
+<button id="proceed" type="button">确认并开始</button><button class="secondary" id="cancel" type="button">返回</button>
+</div>
+<div class="view" id="working" aria-hidden="true" role="status" aria-live="polite">
+<p class="meta" id="work-meta">03 / RUNNING</p><h1 id="work-title">正在加载。</h1><p class="muted" id="work-desc">正在请求本地文件。请勿重复启动。</p>
+<table class="track" aria-hidden="true"><tbody><tr><td class="done"></td><td id="segment2"></td><td id="segment3"></td></tr></tbody></table>
+<div class="stage-line">手动确认 <strong>OK</strong></div><div class="stage-line">文件加载 <strong id="load-state">WAIT</strong></div><div class="stage-line">系统状态 <strong id="verify-state">UNKNOWN</strong></div>
+<div id="result-actions" style="display:none;margin-top:24px"><button id="verified" type="button">我已确认越狱完成</button><button class="secondary" id="notverified" type="button">结果未知，返回首页</button><p class="hint">仅在你已独立确认设备状态后选择完成。</p></div>
+<p id="work-hint" class="muted" style="margin-top:20px">阶段指示仅反映页面事件，不代表系统执行进度。</p>
+</div>
+<div class="view" id="error" aria-hidden="true" role="alert">
+<p class="meta" id="err-meta">04 / INTERRUPTED</p><div class="face" aria-hidden="true">:(</div><h1>未知错误。</h1><span class="error-id" id="err-code">KB-000</span><p class="muted" id="err-desc">无法确认操作结果。</p>
+<div class="rule"><h2>日志 / LOG</h2><textarea id="log" class="log" rows="7" cols="24" readonly="readonly" aria-label="错误日志"></textarea><p class="log-note" id="log-note">日志尚未保存。</p><button type="button" class="secondary" id="select-log">选中日志</button></div>
+<button id="error-back" type="button">返回首页</button><p class="hint">不会自动重新启动。</p>
+</div>
+<div id="payload"></div>
+<div class="footer"><span style="float:left">KINDLEBREAK / UI</span><span class="edition" id="footer-state">STANDBY</span><div class="clear"></div></div>
+</div>
+<div id="finish" aria-hidden="true"><div class="finish-cell"><div class="finish-inner"><table class="pixel" cellspacing="0" cellpadding="0" aria-hidden="true"><tbody><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td></td><td></td><td class="ink"></td><td class="ink"></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td></td><td class="ink"></td><td class="ink"></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td class="ink"></td><td class="ink"></td><td></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td class="ink"></td><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td class="ink"></td><td class="ink"></td><td></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td></td><td class="ink"></td><td class="ink"></td><td></td></tr><tr><td class="ink"></td><td class="ink"></td><td></td><td></td><td></td><td></td><td></td><td class="ink"></td><td class="ink"></td></tr></tbody></table><h1 id="finish-title">完成。</h1><p class="meta" id="finish-meta">KINDLEBREAK / COMPLETE</p><p class="muted" id="finish-note">设备状态由用户确认。</p><button id="finish-back" class="secondary" type="button">返回首页</button></div></div></div>
+<script type="text/javascript">
+(function(){
+var current='home', busy=false, pending=null, timeout=null, generation=0;
+var views=['home','confirm','working','error'];
+function el(id){return document.getElementById(id);}
+function text(id,value){var node=el(id);while(node.firstChild){node.removeChild(node.firstChild);}node.appendChild(document.createTextNode(value));}
+function change(id,state){current=id;var i;for(i=0;i<views.length;i++){el(views[i]).style.display=views[i]===id?'block':'none';el(views[i]).setAttribute('aria-hidden',views[i]===id?'false':'true');}el('shell').style.display=id==='finish'?'none':'block';el('finish').style.display=id==='finish'?'table':'none';el('finish').setAttribute('aria-hidden',id==='finish'?'false':'true');text('footer-state',state);window.scrollTo(0,0);}
+function clearTimers(){if(pending!==null){window.clearTimeout(pending);pending=null;}if(timeout!==null){window.clearTimeout(timeout);timeout=null;}}
+function reset(){generation++;clearTimers();busy=false;el('proceed').disabled=false;el('result-actions').style.display='none';el('work-hint').style.display='block';el('segment2').className='';el('segment3').className='';text('work-meta','03 / RUNNING');text('work-title','正在加载。');text('work-desc','正在请求本地文件。请勿重复启动。');text('load-state','WAIT');text('verify-state','UNKNOWN');var p=el('payload');while(p.firstChild){p.removeChild(p.firstChild);}if(window.location.hash){window.location.hash='';}change('home','STANDBY');}
+function error(code,event,desc,preview){clearTimers();if(current==='error'){return;}generation++;text('err-code',code);text('err-meta',preview?'04 / PREVIEW':'04 / INTERRUPTED');text('err-desc',desc);var report='KindleBreak UI / '+(preview?'PREVIEW':'ERROR')+'\nTime: '+new Date().toUTCString()+'\nCode: '+code+'\nEvent: '+event+'\nSystem result: unknown\nSource: browser UI only';el('log').value=report;if(preview){text('log-note','预览日志，未写入设备。');}else{try{var key='kindlebreak.lastError';window.localStorage.setItem(key,report);if(window.localStorage.getItem(key)!==report){throw new Error('Storage verification failed');}text('log-note','已保存至浏览器本地存储：'+key+'（非文件目录）。');}catch(e){text('log-note','未能写入本地存储，请手动复制此日志。');}}change('error','INTERRUPTED');}
+function loaded(){clearTimers();text('work-meta','03 / CHECK RESULT');text('work-title','等待确认。');text('work-desc','浏览器报告文件已加载，无法据此确定越狱是否成功。');text('load-state','LOADED');el('segment2').className='done';el('result-actions').style.display='block';el('work-hint').style.display='none';text('footer-state','UNVERIFIED');}
+function finish(preview){clearTimers();generation++;text('finish-title',preview?'完成。':'完成。');text('finish-meta',preview?'KINDLEBREAK / PREVIEW':'KINDLEBREAK / COMPLETE');text('finish-note',preview?'视觉预览 · 未执行越狱。':'设备状态由用户确认。');change('finish','COMPLETE');}
+el('start').onclick=function(){if(!busy){change('confirm','CONFIRM');}};
+el('cancel').onclick=reset;
+el('proceed').onclick=function(){if(busy||current!=='confirm'){return;}busy=true;el('proceed').disabled=true;change('working','RUNNING');var token=++generation;pending=window.setTimeout(function(){pending=null;if(token!==generation){return;}var img=document.createElement('img');img.alt='';img.onload=function(){if(token===generation&&current==='working'){loaded();}};img.onerror=function(){if(token===generation&&current==='working'){error('KB-001','image.onerror','浏览器报告文件加载异常，系统状态未知。',false);}};el('payload').appendChild(img);timeout=window.setTimeout(function(){if(token===generation&&current==='working'){error('KB-002','load timeout','等待浏览器文件响应超时，系统状态未知。',false);}},30000);img.src='kindlebreak.jxr';},250);};
+el('verified').onclick=function(){if(current==='working'&&el('result-actions').style.display==='block'){finish(false);}};
+el('notverified').onclick=reset;el('error-back').onclick=reset;el('finish-back').onclick=reset;
+el('select-log').onclick=function(){el('log').focus();if(el('log').select){el('log').select();}};
+if(window.location.hash==='#error-preview'){error('KB-000','preview','发生了一些意料之外的情况。这是错误页面预览。',true);}else if(window.location.hash==='#success-preview'){finish(true);}else if(window.location.hash==='#running-preview'){change('working','PREVIEW');text('work-meta','03 / PREVIEW');text('work-desc','执行界面预览 · 未加载任何文件。');}
+}());
+</script>
+</body>
+</html>
